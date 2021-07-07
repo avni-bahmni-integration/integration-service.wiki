@@ -1,3 +1,5 @@
+Avni data in Bahmni has been arranged under different visit types. All data related to one program is kept under one visit type.
+
 ### Avni individual registration data 
 - Visit type: `Community Registration`
 - Encounter type: `Community Registration`
