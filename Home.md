@@ -1,5 +1,7 @@
 Welcome to Avni Bahmni Integration documentation.
 
+The management application is available from `https://<server>/abi-admin-app`
+
 [Viewing Avni data in Bahmni](./Viewing-avni-data-in-bahmni)
 
 [Analysing errors](./Analysing-errors)
