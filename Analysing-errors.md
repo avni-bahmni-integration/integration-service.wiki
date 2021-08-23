@@ -24,12 +24,16 @@ where identifier = 'TRI03070505';`
 
 **[OpenMRS] Get encounter's uuids by giving patient identifier**
 
-`select e.uuid, et.name, e.date_created, e.date_changed from patient_identifier
+`select e.uuid, concept_name.name, et.name, e.date_created, e.date_changed from patient_identifier
 join patient p on patient_identifier.patient_id = p.patient_id
 join person p2 on p.patient_id = p2.person_id
 join encounter e on e.patient_id = p.patient_id
 join encounter_type et on et.encounter_type_id = e.encounter_type
-where identifier = 'TRI04021601' and et.name not like '%[Avni]%';`
+join obs on obs.encounter_id = e.encounter_id
+join concept on obs.concept_id = concept.concept_id
+join concept_name on concept.concept_id = concept_name.concept_id
+where identifier = 'TRI03110304' and et.name not like '%[Avni]%'
+and concept_name.concept_name_type = 'FULLY_SPECIFIED' and obs.obs_group_id is null and obs.voided = false and e.voided = false;`
 
 ## Explanation of different type of errors and action required to fix them
 
