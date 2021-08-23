@@ -6,6 +6,10 @@
 ### If there is a patient in Bahmni, but the corresponding person/patient not present in Avni
 - Get the uuid of the patient from the database (query below). Use this uuid to find if there are any errors for this individual in the integration system via the user interface.
 
+### If there is an encounter in Bahmni, but the corresponding encounter is not present in Avni
+- Get the uuid of the encounter from the database (query below). Use this uuid to find if there are any errors for this individual in the integration system via the user interface.
+
+
 ## Useful queries
 **[Avni] Get individual's uuid by giving individual identifier**
 
@@ -17,6 +21,15 @@
 join patient p on patient_identifier.patient_id = p.patient_id
 join person p2 on p.patient_id = p2.person_id
 where identifier = 'TRI03070505';`
+
+**[OpenMRS] Get encounter's uuids by giving patient identifier**
+
+`select e.uuid, et.name, e.date_created, e.date_changed from patient_identifier
+join patient p on patient_identifier.patient_id = p.patient_id
+join person p2 on p.patient_id = p2.person_id
+join encounter e on e.patient_id = p.patient_id
+join encounter_type et on et.encounter_type_id = e.encounter_type
+where identifier = 'TRI04021601' and et.name not like '%[Avni]%';`
 
 ## Explanation of different type of errors and action required to fix them
 
