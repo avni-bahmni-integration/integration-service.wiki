@@ -9,3 +9,5 @@ The management application is available from `https://<server>/abi-admin-app`
 [Manage integrator service](./Manage-integrator-service)
 
 [Changes to data model](./Changes-to-data-model)
+
+[FAQ](./FAQ)
