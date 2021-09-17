@@ -29,6 +29,19 @@ where encounter_id in (select encounter.encounter_id
 commit;
 # rollback
 
+# Encounter Providers
+start transaction;
+delete from encounter_provider
+    where encounter_id in (select encounter.encounter_id
+                           from encounter
+                                    join encounter_type on encounter.encounter_type = encounter_type.encounter_type_id
+                                    join patient on encounter.patient_id = patient.patient_id
+                                    join patient_identifier pi on patient.patient_id = pi.patient_id
+                           where encounter_type.name like '%[Avni]%'
+                             and pi.identifier = 'PATIENT_IDENTIFIER');
+commit;
+# rollback
+
 # Encounters
 start transaction;
 delete from encounter
