@@ -59,7 +59,7 @@ commit;
 # Visit attributes
 start transaction;
 delete from visit_attribute
-    where visit_id = (select visit.visit_id
+    where visit_id in (select visit.visit_id
                       from visit
                                join visit_type vt on visit.visit_type_id = vt.visit_type_id
                                join patient p on visit.patient_id = p.patient_id
@@ -72,11 +72,9 @@ commit;
 # Visits
 start transaction;
 delete from visit
-    where patient_id = (select patient.patient_id
-                      from patient
-                               join patient p on visit.patient_id = p.patient_id
-                               join patient_identifier pi on p.patient_id = pi.patient_id
-                                and pi.identifier = 'PATIENT_IDENTIFIER')
+    where patient_id = (select patient.patient_id from patient
+                               join patient_identifier pi on patient.patient_id = pi.patient_id
+                                where pi.identifier = 'PATIENT_IDENTIFIER')
       and visit_type_id in (select visit_type_id from visit_type where name like '%[Avni]%');;
 commit;
 # rollback
