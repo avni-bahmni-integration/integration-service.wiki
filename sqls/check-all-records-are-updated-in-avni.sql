@@ -2,6 +2,7 @@ select individual.observations ->> 'c9e64f06-23ac-47dc-b7e4-c93b819f52ce' identi
     join audit on individual.audit_id = audit.id
 where individual.observations ->> 'c9e64f06-23ac-47dc-b7e4-c93b819f52ce' = 'IDENTIFIER' and individual.is_voided = false;
 
+-- If encounter type is null that means there is no program encounters
 select program.name, audit.last_modified_date_time from individual
     left outer join program_enrolment on individual.id = program_enrolment.individual_id
     left outer join audit on program_enrolment.audit_id = audit.id
