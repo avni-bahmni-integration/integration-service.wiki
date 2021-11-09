@@ -25,4 +25,4 @@
 - For taking database backup from abi-host directory run `make backup-db`
 
 ### Finding sync status information
-- There are two tables which contain the sync status - avni_entity_status and bahmni_entity_status
+- There are two tables which contain the sync status - avni_entity_status and bahmni_entity_status. The sync status is maintained for each entity type. The column read_upto provides the information about which id value the sync has run so far. When the sync scheduled job is active and is running the task this number will increase almost every second, provided there are more entities remaining to be processed.
