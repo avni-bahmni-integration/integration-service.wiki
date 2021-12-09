@@ -15,7 +15,7 @@ where encounter_id in (select encounter.encounter_id
 commit;
 # rollback
 
-# Leaf obs
+# All leaf obs
 start transaction;
 delete from obs
 where encounter_id in (select encounter.encounter_id
@@ -43,7 +43,7 @@ commit;
 # rollback
 
 
-# Parent obs
+# All parent obs
 start transaction;
 delete from obs
 where encounter_id in (select encounter.encounter_id
