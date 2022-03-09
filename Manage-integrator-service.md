@@ -22,7 +22,20 @@
 
 ### Database
 - Under PostgreSQL find the database name bahmni_avni. It has user/role of bahmni_avni_admin.
-- For taking database backup from abi-host directory run `make backup-db`
+- Go to abi-host folder. Run `make backup` which would create a database backup file backup/backup.sql. Ensure that the size of file right, and the file is created (datetime) just now. You can use `ls -l` command to check this.
 
 ### Finding sync status information
 - There are two tables which contain the sync status - avni_entity_status and bahmni_entity_status. The sync status is maintained for each entity type. The column read_upto provides the information about which id value the sync has run so far. When the sync scheduled job is active and is running the task this number will increase almost every second, provided there are more entities remaining to be processed.
+
+### Take complete backup of the service
+1. Check the database section above for taking db backup of the integration service.
+2. After complete 1, take a copy of complete abi-host folder.
+3. Take a copy of ashwini folder which is the peer folder of abi-host.
+4. Take a copy of jdk folder /usr/java/jdk-15.0.2+7
+
+### Restore backup on a new machine
+1. Make /root/source folder
+2. Restore two folders (ashwini, abi-host) in /root/source
+3. Restore jdk-15.0.2+7 folder in /usr/java/jdk-15.0.2+7
+4. Restore database backup by running `make restore-backup` from abi-host folder
+5. Run `sh scripts/setup-as-restored-service.sh` to create the service
