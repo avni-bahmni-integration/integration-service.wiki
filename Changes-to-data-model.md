@@ -50,6 +50,7 @@ You may want to make changes to forms in Avni or Bahmni, or add new forms there,
 ## Supporting queries to get information from Bahmni
 #### Get mapping details required for a concept
 ?1 = name of the concept
+
 `select c.uuid, cn.name, cdt.name, cn.concept_name_type
 from concept c
 join concept_name cn on cn.concept_id = c.concept_id
@@ -63,6 +64,7 @@ and cn.name not like '%[Avni]' and cn.name = ?1`
 
 #### Get mapping details of coded answers for a concept
 ?1 = uuid of the parent concept
+
 `select ac.uuid, acn.name, cd.name
 from concept c
 join concept_answer ca on c.concept_id = ca.concept_id
@@ -76,6 +78,7 @@ where c.uuid = ?1 and acn.concept_name_type = 'FULLY_SPECIFIED'`
 
 #### Getting coded person attribute types
 Get coded person attribute types.
+
 `select COALESCE(pat.description, pat.name), pat.uuid
 from person_attribute_type pat
 join concept question on pat.foreign_key=question.concept_id
@@ -86,6 +89,7 @@ and question_name.concept_name_type = 'FULLY_SPECIFIED'`
 
 #### Getting coded answers from a coded person attribute type
 ?1 = specific coded person attribute type name 
+
 `select answer.uuid, answer_name.name, cd.name
 from concept_answer mapping
 join concept question on question.concept_id = mapping.concept_id
@@ -103,6 +107,7 @@ and COALESCE(pat.description, pat.name) = ?`
 ## Supporting queries to get information from Avni (to be used from metabase in Avni)
 #### Get details required for form mapping
 ?1 = Name of the form
+
 `select distinct form.id as form_id, form.name as form_name, form.form_type as form_type,
 st.name as st_name, p.name as p_name, et.name as et_name
 from form
@@ -114,6 +119,7 @@ where form.name = ?1`
 
 #### Get concepts in a form
 ?1 = name of the form
+
 `select form.name, form_element_group.name, form_element.name, concept.name, concept.uuid from form
 join form_element_group on form.id = form_element_group.form_id
 join form_element on form_element_group.id = form_element.form_element_group_id
@@ -123,6 +129,7 @@ order by form_element_group.display_order, form_element.display_order asc`
 
 #### Get all answers of a concept
 ?1 = name of the concept
+
 `select concept.name, concept.uuid, ac.name, ac.uuid from concept
 join concept_answer ca on concept.id = ca.concept_id
 join concept ac on ac.id = ca.answer_concept_id
