@@ -45,7 +45,7 @@ select concept_name.name, obs.value_text from obs
 join encounter on obs.encounter_id = encounter.encounter_id
 join concept on obs.concept_id = concept.concept_id
 join concept_name on concept.concept_id = concept_name.concept_id
-where encounter.uuid = 'PUT OPENMRS ENCOUNTER UUID HERE' and concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID';
+where encounter.uuid = 'PUT OPENMRS ENCOUNTER UUID HERE' and concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID [Avni]';
 
 2. Get the encounter/program-encounter/enrolment from avni using the uuid you got from above query
 - select * from encounter where uuid = 'UUID YOU GOT IN 1';
@@ -59,7 +59,7 @@ select encounter.uuid from obs
       join encounter on obs.encounter_id = encounter.encounter_id
       join concept on obs.concept_id = concept.concept_id
       join concept_name on concept.concept_id = concept_name.concept_id
-where concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID' and obs.value_text = 'PUT AVNI UUID HERE';
+where concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID [Avni]' and obs.value_text = 'PUT AVNI UUID HERE';
 
 ## For data originating in Bahmni
 ### If you know the encounter uuid in OpenMRS and want to get the encounter/program-encounter/enrolment in Avni (run following in Avni)
