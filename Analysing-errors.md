@@ -1,16 +1,16 @@
-## Scenarios
-### If there is a community member in Avni, but the same person is not present in Bahmni
-- If you are looking at this community member from the Avni database (and not the app) then please make sure that the individual is not voided before analysing further.
+# Scenarios
+## If there is a community member in Avni, but the same person is not present in Bahmni
+- If you are looking at this community member from the Avni database (and not the app) then please make sure that the individual is not voided before analyzing further.
 - Get the uuid of the individual from the database (query below). Use this uuid to find if there are any errors for this individual in the integration system via the user interface.
 
-### If there is a patient in Bahmni, but the corresponding person/patient not present in Avni
+## If there is a patient in Bahmni, but the corresponding person/patient not present in Avni
 - Get the uuid of the patient from the database (query below). Use this uuid to find if there are any errors for this individual in the integration system via the user interface.
 
-### If there is an encounter in Bahmni, but the corresponding encounter is not present in Avni
+## If there is an encounter in Bahmni, but the corresponding encounter is not present in Avni
 - Get the uuid of the encounter from the database (query below). Use this uuid to find if there are any errors for this individual in the integration system via the user interface.
 
 
-## Useful queries
+# Useful queries
 **[Avni] Get individual's uuid by giving individual identifier**
 
 `select uuid from individual where individual.observations ->> 'c9e64f06-23ac-47dc-b7e4-c93b819f52ce' = '03042906'`
@@ -35,9 +35,43 @@ join concept_name on concept.concept_id = concept_name.concept_id
 where identifier = 'TRI03110304' and et.name not like '%[Avni]%'
 and concept_name.concept_name_type = 'FULLY_SPECIFIED' and obs.obs_group_id is null and obs.voided = false and e.voided = false;`
 
-## Explanation of different type of errors and action required to fix them
+# Queries to use to find the same entity in one system in another system.
+## For data originating in Avni
 
-### Avni to Bahmni
+### If you know the encounter uuid in OpenMRS and want to get the encounter in Avni
+1. First get the avni encounter uuid from OpenMRS
+
+select concept_name.name, obs.value_text from obs
+join encounter on obs.encounter_id = encounter.encounter_id
+join concept on obs.concept_id = concept.concept_id
+join concept_name on concept.concept_id = concept_name.concept_id
+where encounter.uuid = '<PUT OPENMRS ENCOUNTER UUID HERE>' and concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID';
+
+2. Get the encounter/program-encounter/enrolment from avni using this uuid
+
+### If you know the encounter/program-encounter/enrolment uuid in Avni and want to get the encounter in Bahmni
+
+select encounter.uuid from obs
+      join encounter on obs.encounter_id = encounter.encounter_id
+      join concept on obs.concept_id = concept.concept_id
+      join concept_name on concept.concept_id = concept_name.concept_id
+where concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID' and obs.value_text = '<PUT AVNI UUID HERE>';
+
+## For data originating in Bahmni
+### If you know the encounter uuid in OpenMRS and want to get the encounter/program-encounter/enrolment in Avni
+- select * from program_encounter where observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' = 'PUT OPENMRS ENCOUNTER UUID HERE';
+- select * from encounter where observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' = 'PUT OPENMRS ENCOUNTER UUID HERE';
+- select * from program_enrolment where observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' = 'PUT OPENMRS ENCOUNTER UUID HERE';
+
+### If you know the encounter/program-encounter/enrolment uuid in Avni and want to get the encounter in OpenMRS
+- select observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' from program_encounter where uuid = 'PUT AVNI UUID HERE';
+- select observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' from encounter where uuid = 'PUT AVNI UUID HERE';
+- select observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' from program_enrolment where uuid = 'PUT AVNI UUID HERE';
+
+
+# Explanation of different types of errors and action required to fix them
+
+## Avni to Bahmni
 
 **NoPatientWithId**
 
@@ -54,7 +88,7 @@ The individual in Avni has no identifier.
 ### Bahmni to Avni
 
 **NotACommunityMember**
-- A patient could not be processed and error was created for it.
+- A patient could not be processed and an error was created for it.
 - During error record reprocessing, the identifier has been changed such that the patient is not a community member anymore.
 - These records are not reprocessed after the above happens.
 
