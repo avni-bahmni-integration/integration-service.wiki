@@ -53,6 +53,7 @@ where encounter.uuid = 'PUT OPENMRS ENCOUNTER UUID HERE' and concept_name_type =
 - select * from program_enrolment where uuid = 'UUID YOU GOT IN 1';
 
 ### If you know the encounter/program-encounter/enrolment uuid in Avni and want to get the encounter in Bahmni
+Run following in OpenMRS DB
 
 select encounter.uuid from obs
       join encounter on obs.encounter_id = encounter.encounter_id
@@ -61,16 +62,15 @@ select encounter.uuid from obs
 where concept_name_type = 'FULLY_SPECIFIED' and concept_name.name = 'Avni Entity UUID' and obs.value_text = 'PUT AVNI UUID HERE';
 
 ## For data originating in Bahmni
-### If you know the encounter uuid in OpenMRS and want to get the encounter/program-encounter/enrolment in Avni
+### If you know the encounter uuid in OpenMRS and want to get the encounter/program-encounter/enrolment in Avni (run following in Avni)
 - select * from program_encounter where observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' = 'PUT OPENMRS ENCOUNTER UUID HERE';
 - select * from encounter where observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' = 'PUT OPENMRS ENCOUNTER UUID HERE';
 - select * from program_enrolment where observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' = 'PUT OPENMRS ENCOUNTER UUID HERE';
 
-### If you know the encounter/program-encounter/enrolment uuid in Avni and want to get the encounter in OpenMRS
+### If you know the encounter/program-encounter/enrolment uuid in Avni and want to get the encounter in OpenMRS (run following in OpenMRS)
 - select observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' from program_encounter where uuid = 'PUT AVNI UUID HERE';
 - select observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' from encounter where uuid = 'PUT AVNI UUID HERE';
 - select observations->>'1d8348c8-1ac2-4c0c-bcf0-bcd94869e8ed' from program_enrolment where uuid = 'PUT AVNI UUID HERE';
-
 
 # Explanation of different types of errors and action required to fix them
 
