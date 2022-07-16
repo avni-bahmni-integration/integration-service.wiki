@@ -6,6 +6,8 @@ The management application is available from `https://<server>/abi-admin-app`
 
 [Viewing Avni data in Bahmni](./Viewing-avni-data-in-bahmni)
 
+[Viewing Bahmni data in Avni](./Viewing-bahmni-data-in-avni)
+
 [Analysing errors](./Analysing-errors)
 
 [Manage integrator service](./Manage-integrator-service)
