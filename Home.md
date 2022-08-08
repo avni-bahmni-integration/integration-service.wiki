@@ -14,6 +14,6 @@ The management application is available from `https://<server>/abi-admin-app`
 
 [Changes to data model](./Changes-to-data-model)
 
-[Solving id mismatch scenarios](./Solving-id-mismatch-scenarios)
+[Solving id mismatch and duplicate scenarios](./Solving-id-mismatch-and-duplicate-individual-scenarios)
 
 [FAQ](./FAQ)
