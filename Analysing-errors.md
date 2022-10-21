@@ -82,11 +82,16 @@ This error is recorded when child entity types is either of enrolment, general/p
 
 **PatientIdChanged**
 
-This is likely to be a rare error. If previous Individual was synced to Bahmni successfully. But after this sync in Avni the identifier value was modified by the user.
+This is likely to be a rare error. Suppose the previous Individual was synced to Bahmni successfully. But after this sync in Avni, the user modified the identifier value.
 
 **SubjectIdNull**
 
 The individual in Avni has no identifier.
+
+**SubjectIdChanged**
+
+For the individual in Avni (matched by Sangam number), there is already a record in Bahmni but from a different individual in Avni. This can happen when a previous individual in avni was voided after it was synced to Bahmni.
+
 
 ### Bahmni to Avni
 
