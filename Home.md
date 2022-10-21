@@ -17,3 +17,7 @@ The management application is available from `https://<server>/abi-admin-app`
 [Solving id mismatch and duplicate scenarios](./Solving-id-mismatch-and-duplicate-individual-scenarios)
 
 [FAQ](./FAQ)
+
+[SQLs]
+(./sqls/check-all-records-are-updated-in-avni.sql)
+(./sqls/delete-avni-records-for-a-patient.sql)
