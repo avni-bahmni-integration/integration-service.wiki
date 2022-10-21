@@ -18,6 +18,7 @@ The management application is available from `https://<server>/abi-admin-app`
 
 [FAQ](./FAQ)
 
-SQLs
+#### SQLs
 [check-all-records-are-updated-in-avni](./sqls/check-all-records-are-updated-in-avni.sql)
+
 [delete-avni-records-for-a-patient](./sqls/delete-avni-records-for-a-patient.sql)
