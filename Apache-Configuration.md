@@ -6,4 +6,4 @@
 ### In ssl.conf add an alias like below (you can add it along with other aliases)
 Alias /abi-admin-app /var/www/abi-admin-app
 
-### The abi-admin-app folder should be in /var/www folder
+Lastly, the abi-admin-app folder should be in /var/www folder
