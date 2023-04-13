@@ -16,6 +16,8 @@ The management application is available from `https://<server>/abi-admin-app`
 
 [Solving id mismatch and duplicate scenarios](./Solving-id-mismatch-and-duplicate-individual-scenarios)
 
+[Apache Configuration](./Apache-Configuration)
+
 [FAQ](./FAQ)
 
 #### SQLs
