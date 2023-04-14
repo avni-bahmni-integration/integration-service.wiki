@@ -120,6 +120,7 @@ There are more than one non-voided individuals in Avni for the same identifier.
 - During error record reprocessing the sync process tried to look up this entity in the source system but cannot find it anymore.
 - These records are not reprocessed after the above happens.
 
+## General
 ### If there is an error for emoji characters when saving data in OpenMRS
 
 - The error message will be like "Incorrect string value: '\\xF0\\x9F\\x91\\x8D'"
