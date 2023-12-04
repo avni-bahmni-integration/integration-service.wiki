@@ -11,6 +11,8 @@
 ### Configuration of the background service
 - Check `/root/source/abi-host/start-ab-integrator.sh`
 - It contains schedule, server configuration, the tasks that are being run
+- New configurations since first release. It can be added to start-ab-integrator.sh for changing the value
+-- APP_HTTPCLIENT_TIMEOUT (numeric)
 
 ### Integration tasks
 - `AvniSubject` for saving Avni subjects into Bahmni 
